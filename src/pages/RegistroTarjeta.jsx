@@ -15,7 +15,7 @@ const estaciones = [
   { ciudad: 'Siguatepeque', nombre: 'Uno Zaragoza' },
 ]
 export default function RegistroTarjeta() {
-  const [datos, setDatos] = useState({ nombre: '', identidad: '', telefono: '', vehiculo: '', placa: '', estacion: '' })
+  const [datos, setDatos] = useState({ nombre: '', identidad: '', telefono: '', vehiculo: '', placa: '', tipo_combustible: '', estacion: '' })
   const [consentimiento, setConsentimiento] = useState(false)
   const [website, setWebsite] = useState('')
   const [turnstileToken, setTurnstileToken] = useState('')
@@ -71,7 +71,7 @@ export default function RegistroTarjeta() {
     enviandoRef.current = true
     setEnviando(true); setMensaje('')
     try {
-      const { data, error } = await supabase.functions.invoke('solicitar-tarjeta-fisica', { body: { ...datos, identidad: identidadLimpia, telefono: telefonoLimpio, consentimiento, website, turnstileToken, origen: 'web' } })
+      const { data, error } = await supabase.functions.invoke('solicitar-tarjeta-fisica', { body: { ...datos, identidad: identidadLimpia, telefono: telefonoLimpio, consentimiento, website, turnstileToken, origen: 'web', tipo_combustible: datos.tipo_combustible } })
       // En respuestas no-2xx supabase-js devuelve data=null; el cuerpo está en error.context
       let respuesta = data
       if (error) { try { respuesta = await error.context.json() } catch {} }
@@ -115,6 +115,14 @@ export default function RegistroTarjeta() {
               <input type="tel" inputMode="numeric" autoComplete="tel-national" value={datos.telefono} onChange={e=>set('telefono',e.target.value.replace(/[^0-9]/g,'').slice(0,8))} placeholder="0000-0000" required maxLength={8} pattern="[2389][0-9]{7}" title="Ingresa un número hondureño de 8 dígitos" className="w-full border border-slate-300 rounded-r-xl p-3 min-h-12 focus:outline-none focus:ring-2 focus:ring-emerald-600"/>
             </div>
             <span className="mt-1 block text-xs font-normal text-slate-500">Lo utilizaremos para coordinar la entrega de tu tarjeta.</span>
+          </label>
+          <label className="block text-sm font-semibold">Tipo de combustible
+            <select required value={datos.tipo_combustible} onChange={e=>set('tipo_combustible',e.target.value)} className="mt-2 w-full border border-slate-300 rounded-xl p-3 min-h-12 bg-white">
+              <option value="">Selecciona el combustible</option>
+              <option value="Super">Gasolina Súper</option>
+              <option value="Regular">Gasolina Regular</option>
+              <option value="Diesel">Diésel</option>
+            </select>
           </label>
           <label className="block text-sm font-semibold">Estación de preferencia
             <select required value={datos.estacion} onChange={e=>set('estacion',e.target.value)} className="mt-2 w-full border border-slate-300 rounded-xl p-3 min-h-12 bg-white">
