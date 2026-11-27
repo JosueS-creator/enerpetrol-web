@@ -3,7 +3,7 @@ import { CreditCard, Download } from 'lucide-react'
 import * as XLSX from 'xlsx'
 import { supabase } from '../../lib/supabase'
 
-const CAMPOS = 'id,nombre,identidad,telefono,vehiculo,placa,estacion,estado,creado_en,origen,consentimiento_version,consentimiento_fecha'
+const CAMPOS = 'id,nombre,identidad,telefono,vehiculo,placa,tipo_combustible,estacion,estado,creado_en,origen,consentimiento_version,consentimiento_fecha'
 
 export default function TarjetasFisicas() {
   const [solicitudes, setSolicitudes] = useState([])
@@ -85,6 +85,7 @@ export default function TarjetasFisicas() {
         'Teléfono': s.telefono ? '+504 ' + s.telefono : '',
         'Vehículo': s.vehiculo,
         'Placa': s.placa,
+        'Combustible': s.tipo_combustible || '',
         'Estación': s.estacion,
         'Estado': s.estado,
         'Origen': s.origen,
@@ -133,8 +134,8 @@ export default function TarjetasFisicas() {
 
       {error && <p role="alert" className="text-red-700 mt-4">{error}</p>}
       <div className="overflow-x-auto mt-6"><table className="w-full text-left text-sm">
-        <thead><tr className="border-b">{['Fecha','Nombre','Identidad','Teléfono','Vehículo','Placa','Estación','Estado'].map(h=><th className="p-3" key={h}>{h}</th>)}</tr></thead>
-        <tbody>{solicitudes.map(s=><tr key={s.id} className="border-b border-slate-100">{[new Date(s.creado_en).toLocaleDateString('es-HN'),s.nombre,s.identidad,s.telefono ? '+504 ' + s.telefono : '—',s.vehiculo,s.placa,s.estacion,s.estado].map((v,i)=><td className="p-3" key={i}>{v}</td>)}</tr>)}</tbody>
+        <thead><tr className="border-b">{['Fecha','Nombre','Identidad','Teléfono','Vehículo','Placa','Combustible','Estación','Estado'].map(h=><th className="p-3" key={h}>{h}</th>)}</tr></thead>
+        <tbody>{solicitudes.map(s=><tr key={s.id} className="border-b border-slate-100">{[new Date(s.creado_en).toLocaleDateString('es-HN'),s.nombre,s.identidad,s.telefono ? '+504 ' + s.telefono : '—',s.vehiculo,s.placa,s.tipo_combustible || '—',s.estacion,s.estado].map((v,i)=><td className="p-3" key={i}>{v}</td>)}</tr>)}</tbody>
       </table></div>
     </section>
   </div>
