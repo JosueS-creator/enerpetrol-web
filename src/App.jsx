@@ -17,6 +17,7 @@ import Referidos from './pages/admin/Referidos'
 import Comentarios from './pages/admin/Comentarios'
 import OpinionesApp from './pages/admin/OpinionesApp'
 import Banners from './pages/admin/Banners'
+import PromocionesApp from './pages/admin/PromocionesApp'
 import Reportes from './pages/admin/Reportes'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="comentarios" element={<Comentarios />} />
           <Route path="opiniones-app" element={<OpinionesApp />} />
           <Route path="banners" element={<Banners />} />
+          <Route path="promociones" element={<PromocionesApp />} />
           <Route path="reportes" element={<Reportes />} />
           <Route path="tarjetas-fisicas" element={<TarjetasFisicas />} />
         </Route>

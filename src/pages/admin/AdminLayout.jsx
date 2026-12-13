@@ -16,7 +16,8 @@ const NAV = [
   { to: '/admin/referidos', label: 'Referidos', icon: Gift },
   { to: '/admin/comentarios', label: 'Opiniones de estaciones', icon: MessageSquare },
   { to: '/admin/opiniones-app', label: 'Opiniones de la app', icon: MessageSquare },
-  { to: '/admin/banners', label: 'Promociones de la app', icon: Images },
+  { to: '/admin/banners', label: 'Banners', icon: Megaphone },
+  { to: '/admin/promociones', label: 'Promociones de la app', icon: Images },
   { to: '/admin/reportes', label: 'Reportes', icon: BarChart3 },
 ]
 
