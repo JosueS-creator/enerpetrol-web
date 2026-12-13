@@ -70,10 +70,6 @@ export default function Banners() {
     e.preventDefault()
     setError('')
     const d = modal.datos
-    if (!d.imagen_url && !d.video_url) {
-      setError('Sube al menos una imagen o un video para la promoción.')
-      return
-    }
     setGuardando(true)
     const payload = {
       titulo: d.titulo.trim(),
@@ -158,7 +154,7 @@ export default function Banners() {
 
     {modal && <Modal title={modal.modo === 'crear' ? 'Nueva promoción' : 'Editar promoción'} onClose={() => !guardando && setModal(null)}>
       <form onSubmit={guardar} className="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
-        <div><label className="block text-navy/60 text-xs uppercase tracking-wide mb-1.5">Título</label><input required maxLength={120} value={modal.datos.titulo} onChange={e => cambiar('titulo', e.target.value)} className="w-full border border-navy/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-verde" placeholder="Ej. Ahorra más este fin de semana"/></div>
+        <div><label className="block text-navy/60 text-xs uppercase tracking-wide mb-1.5">Título</label><input maxLength={120} value={modal.datos.titulo} onChange={e => cambiar('titulo', e.target.value)} className="w-full border border-navy/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-verde" placeholder="Ej. Ahorra más este fin de semana"/></div>
         <div><label className="block text-navy/60 text-xs uppercase tracking-wide mb-1.5">Descripción</label><textarea rows={2} maxLength={500} value={modal.datos.descripcion || ''} onChange={e => cambiar('descripcion', e.target.value)} className="w-full border border-navy/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-verde resize-none" placeholder="Texto breve para acompañar la promoción"/></div>
         <div className="rounded-xl border border-navy/10 p-3 space-y-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-navy"><ImagePlus size={17}/> Imagen de portada</div>
