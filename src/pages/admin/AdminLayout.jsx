@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, MapPin, Users, Receipt, BarChart3, LogOut, Gift, MessageSquare, Building2, Wallet, Megaphone, Map, CreditCard } from 'lucide-react'
+import { LayoutDashboard, MapPin, Users, Receipt, BarChart3, LogOut, Gift, MessageSquare, Building2, Wallet, Megaphone, Map, CreditCard, Images } from 'lucide-react'
 import LogoMark from '../../components/LogoMark'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/useAuth'
@@ -16,7 +16,7 @@ const NAV = [
   { to: '/admin/referidos', label: 'Referidos', icon: Gift },
   { to: '/admin/comentarios', label: 'Opiniones de estaciones', icon: MessageSquare },
   { to: '/admin/opiniones-app', label: 'Opiniones de la app', icon: MessageSquare },
-  { to: '/admin/banners', label: 'Banners', icon: Megaphone },
+  { to: '/admin/banners', label: 'Promociones de la app', icon: Images },
   { to: '/admin/reportes', label: 'Reportes', icon: BarChart3 },
 ]
 
@@ -36,43 +36,21 @@ export default function AdminLayout() {
           <LogoMark size={20} />
           ENERPETROL
         </div>
-
         <nav className="flex-1 px-3 py-6 space-y-1">
           {NAV.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive ? 'bg-verde-metal text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'
-                }`
-              }
-            >
-              <Icon size={18} />
-              {label}
+            <NavLink key={to} to={to} end={end} className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? 'bg-verde-metal text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`
+            }>
+              <Icon size={18} />{label}
             </NavLink>
           ))}
         </nav>
-
         <div className="px-3 py-4 border-t border-white/10">
-          <div className="px-3 py-2 mb-1">
-            <p className="text-white text-sm font-medium truncate">{perfil?.nombre || 'Administrador'}</p>
-            <p className="text-white/40 text-xs">Super admin</p>
-          </div>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white transition-colors"
-          >
-            <LogOut size={18} />
-            Cerrar sesión
-          </button>
+          <div className="px-3 py-2 mb-1"><p className="text-white text-sm font-medium truncate">{perfil?.nombre || 'Administrador'}</p><p className="text-white/40 text-xs">Super admin</p></div>
+          <button onClick={handleLogout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white transition-colors"><LogOut size={18}/>Cerrar sesión</button>
         </div>
       </aside>
-
-      <main className="flex-1 min-w-0 overflow-x-hidden">
-        <Outlet />
-      </main>
+      <main className="flex-1 min-w-0 overflow-x-hidden"><Outlet /></main>
     </div>
   )
 }

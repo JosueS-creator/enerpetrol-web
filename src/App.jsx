@@ -28,24 +28,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/tarjeta-fisica" element={<RegistroTarjeta />} />
-        <Route
-          path="/gasolineras"
-          element={
-            <Suspense fallback={<main role="status" className="min-h-screen bg-navy-ink px-6 pt-32 text-center text-white">Cargando la sección comercial…</main>}>
-              <Gasolineras />
-            </Suspense>
-          }
-        />
+        <Route path="/gasolineras" element={<Suspense fallback={<main role="status" className="min-h-screen bg-navy-ink px-6 pt-32 text-center text-white">Cargando la sección comercial…</main>}><Gasolineras /></Suspense>} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/actualizar-password" element={<AdminActualizarPassword />} />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute>
-              <AdminLayout />
-            </ProtectedRoute>
-          }
-        >
+        <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Dashboard />} />
           <Route path="estaciones" element={<Estaciones />} />
           <Route path="mapa" element={<Mapa />} />
