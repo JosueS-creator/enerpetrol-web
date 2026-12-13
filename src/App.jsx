@@ -17,6 +17,7 @@ import Referidos from './pages/admin/Referidos'
 import Comentarios from './pages/admin/Comentarios'
 import OpinionesApp from './pages/admin/OpinionesApp'
 import Banners from './pages/admin/Banners'
+import PromocionesApp from './pages/admin/PromocionesApp'
 import Reportes from './pages/admin/Reportes'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -28,24 +29,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/tarjeta-fisica" element={<RegistroTarjeta />} />
-        <Route
-          path="/gasolineras"
-          element={
-            <Suspense fallback={<main role="status" className="min-h-screen bg-navy-ink px-6 pt-32 text-center text-white">Cargando la sección comercial…</main>}>
-              <Gasolineras />
-            </Suspense>
-          }
-        />
+        <Route path="/gasolineras" element={<Suspense fallback={<main role="status" className="min-h-screen bg-navy-ink px-6 pt-32 text-center text-white">Cargando la sección comercial…</main>}><Gasolineras /></Suspense>} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/actualizar-password" element={<AdminActualizarPassword />} />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute>
-              <AdminLayout />
-            </ProtectedRoute>
-          }
-        >
+        <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Dashboard />} />
           <Route path="estaciones" element={<Estaciones />} />
           <Route path="mapa" element={<Mapa />} />
@@ -57,6 +44,7 @@ export default function App() {
           <Route path="comentarios" element={<Comentarios />} />
           <Route path="opiniones-app" element={<OpinionesApp />} />
           <Route path="banners" element={<Banners />} />
+          <Route path="promociones" element={<PromocionesApp />} />
           <Route path="reportes" element={<Reportes />} />
           <Route path="tarjetas-fisicas" element={<TarjetasFisicas />} />
         </Route>
