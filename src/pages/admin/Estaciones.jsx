@@ -5,7 +5,7 @@ import { supaUpdate } from '../../lib/supaUpdate'
 import { PageHeader, Modal, Badge } from '../../components/AdminUI'
 import { CIUDADES, DEPARTAMENTOS } from '../../lib/constants'
 
-const VACIA = { nombre: '', direccion: '', departamento: DEPARTAMENTOS[0], ciudad: '', descuento: 1, activa: true, acumula_puntos: true, lat: '', lng: '' }
+const VACIA = { nombre: '', direccion: '', departamento: DEPARTAMENTOS[0], ciudad: '', descuento: 1, activa: true, acumula_puntos: true, modalidad_tarjeta: '', lat: '', lng: '' }
 
 export default function Estaciones() {
   const [estaciones, setEstaciones] = useState([])
@@ -37,6 +37,10 @@ export default function Estaciones() {
   const guardar = async (e) => {
     e.preventDefault()
     setError('')
+    if (modal.modo === 'crear' && !['digital', 'fisica'].includes(modal.datos.modalidad_tarjeta)) {
+      setError('Selecciona si la estación acepta tarjeta digital o requiere tarjeta física.')
+      return
+    }
     setGuardando(true)
     const payload = {
       nombre: modal.datos.nombre,
@@ -48,6 +52,7 @@ export default function Estaciones() {
       descuento: parseFloat(modal.datos.descuento) || 0,
       activa: modal.datos.activa,
       acumula_puntos: modal.datos.acumula_puntos,
+      modalidad_tarjeta: modal.datos.modalidad_tarjeta || 'pendiente',
     }
 
     const { error: dbError } =
@@ -143,6 +148,7 @@ export default function Estaciones() {
                 <th className="px-6 py-3 font-medium">Departamento</th>
                 <th className="px-6 py-3 font-medium">Ciudad</th>
                 <th className="px-6 py-3 font-medium">Descuento</th>
+                <th className="px-6 py-3 font-medium">Tarjeta</th>
                 <th className="px-6 py-3 font-medium">Estado</th>
                 <th className="px-6 py-3 font-medium">Enermonedas</th>
                 <th className="px-6 py-3 font-medium text-right">Acciones</th>
@@ -159,6 +165,11 @@ export default function Estaciones() {
                     <td className="px-6 py-3.5 text-navy/70">{e.departamento || '—'}</td>
                     <td className="px-6 py-3.5 text-navy/70">{e.ciudad}</td>
                     <td className="px-6 py-3.5 font-mono text-navy/70">{e.descuento}</td>
+                    <td className="px-6 py-3.5">
+                      <Badge tone={e.modalidad_tarjeta === 'digital' ? 'verde' : 'default'}>
+                        {e.modalidad_tarjeta === 'digital' ? 'Digital' : e.modalidad_tarjeta === 'fisica' ? 'Física' : 'Por confirmar'}
+                      </Badge>
+                    </td>
                     <td className="px-6 py-3.5">
                       <button onClick={() => toggleActiva(e)}>
                         <Badge tone={e.activa ? 'verde' : 'default'}>{e.activa ? 'Activa' : 'Inactiva'}</Badge>
@@ -193,7 +204,7 @@ export default function Estaciones() {
                 ))}
               {!loading && filtradas.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-6 py-10 text-center text-navy/40">
+                  <td colSpan={8} className="px-6 py-10 text-center text-navy/40">
                     No se encontraron estaciones.
                   </td>
                 </tr>
@@ -263,6 +274,21 @@ export default function Estaciones() {
                 onChange={(e) => setModal({ ...modal, datos: { ...modal.datos, descuento: e.target.value } })}
                 className="w-full border border-navy/10 rounded-lg px-3 py-2.5 outline-none focus:border-verde text-sm"
               />
+            </div>
+            <div>
+              <label className="block text-navy/60 text-xs uppercase tracking-wide mb-1.5">Modalidad de tarjeta aceptada</label>
+              <select
+                required
+                value={modal.datos.modalidad_tarjeta || ''}
+                onChange={(e) => setModal({ ...modal, datos: { ...modal.datos, modalidad_tarjeta: e.target.value } })}
+                className="w-full border border-navy/10 rounded-lg px-3 py-2.5 outline-none focus:border-verde text-sm bg-white"
+              >
+                <option value="" disabled>Selecciona una modalidad</option>
+                <option value="digital">Acepta tarjeta digital</option>
+                <option value="fisica">Requiere tarjeta física</option>
+                {modal.modo === 'editar' && <option value="pendiente">Por confirmar</option>}
+              </select>
+              <p className="text-navy/40 text-xs mt-1.5">Esta configuración determina qué indicación verá el cliente en la aplicación.</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
