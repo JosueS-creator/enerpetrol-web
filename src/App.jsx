@@ -16,6 +16,7 @@ import Canjes from './pages/admin/Canjes'
 import Referidos from './pages/admin/Referidos'
 import Comentarios from './pages/admin/Comentarios'
 import Banners from './pages/admin/Banners'
+import PromocionesApp from './pages/admin/PromocionesApp'
 import Reportes from './pages/admin/Reportes'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="referidos" element={<Referidos />} />
           <Route path="comentarios" element={<Comentarios />} />
           <Route path="banners" element={<Banners />} />
+          <Route path="promociones" element={<PromocionesApp />} />
           <Route path="reportes" element={<Reportes />} />
           <Route path="tarjetas-fisicas" element={<TarjetasFisicas />} />
         </Route>

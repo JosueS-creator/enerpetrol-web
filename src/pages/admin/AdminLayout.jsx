@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, MapPin, Users, Receipt, BarChart3, LogOut, Gift, MessageSquare, Building2, Wallet, Megaphone, Map, CreditCard } from 'lucide-react'
+import { LayoutDashboard, MapPin, Users, Receipt, BarChart3, LogOut, Gift, MessageSquare, Building2, Wallet, Megaphone, Map, CreditCard, Images } from 'lucide-react'
 import LogoMark from '../../components/LogoMark'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/useAuth'
@@ -16,6 +16,7 @@ const NAV = [
   { to: '/admin/referidos', label: 'Referidos', icon: Gift },
   { to: '/admin/comentarios', label: 'Comentarios', icon: MessageSquare },
   { to: '/admin/banners', label: 'Banners', icon: Megaphone },
+  { to: '/admin/promociones', label: 'Promociones de la app', icon: Images },
   { to: '/admin/reportes', label: 'Reportes', icon: BarChart3 },
 ]
 
