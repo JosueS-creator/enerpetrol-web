@@ -100,6 +100,22 @@ export default function Estaciones() {
     ))
   }
 
+  const cambiarDescuento = async (estacion, valor) => {
+    const descuento = Number.parseFloat(valor)
+    if (!Number.isFinite(descuento) || descuento < 0) {
+      alert('Ingresa un monto de descuento válido.')
+      return
+    }
+    const { error } = await supaUpdate('estaciones', `id=eq.${estacion.id}`, { descuento })
+    if (error) {
+      alert('No se pudo actualizar el descuento: ' + error.message)
+      return
+    }
+    setEstaciones((actuales) => actuales.map((item) =>
+      item.id === estacion.id ? { ...item, descuento } : item
+    ))
+  }
+
   const toggleActiva = async (estacion) => {
     const { error } = await supaUpdate('estaciones', `id=eq.${estacion.id}`, { activa: !estacion.activa })
     if (error) {
@@ -175,7 +191,28 @@ export default function Estaciones() {
                     </td>
                     <td className="px-6 py-3.5 text-navy/70">{e.departamento || '—'}</td>
                     <td className="px-6 py-3.5 text-navy/70">{e.ciudad}</td>
-                    <td className="px-6 py-3.5 font-mono text-navy/70">{e.descuento}</td>
+                    <td className="px-6 py-3.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-navy/50 text-xs">L</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          aria-label={`Descuento por galón para ${e.nombre}`}
+                          defaultValue={e.descuento ?? 0}
+                          key={`${e.id}-${e.descuento}`}
+                          onBlur={(event) => {
+                            if (String(event.target.value) !== String(e.descuento)) {
+                              cambiarDescuento(e, event.target.value)
+                            }
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter') event.currentTarget.blur()
+                          }}
+                          className="w-24 border border-navy/10 rounded-lg px-2.5 py-2 text-sm font-mono text-navy outline-none focus:border-verde"
+                        />
+                      </div>
+                    </td>
                     <td className="px-6 py-3.5">
                       <select
                         aria-label={`Modalidad de tarjeta para ${e.nombre}`}
