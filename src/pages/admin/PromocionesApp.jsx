@@ -72,7 +72,7 @@ export default function Banners() {
     const d = modal.datos
     setGuardando(true)
     const payload = {
-      titulo: d.titulo.trim(),
+      titulo: d.titulo.trim() || null,
       descripcion: d.descripcion.trim() || null,
       imagen_url: d.imagen_url || null,
       video_url: d.video_url || null,
