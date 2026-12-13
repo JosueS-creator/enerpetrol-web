@@ -89,6 +89,17 @@ export default function Estaciones() {
     cargar()
   }
 
+  const cambiarModalidadTarjeta = async (estacion, modalidad) => {
+    const { error } = await supaUpdate('estaciones', `id=eq.${estacion.id}`, { modalidad_tarjeta: modalidad })
+    if (error) {
+      alert('No se pudo actualizar la modalidad de tarjeta: ' + error.message)
+      return
+    }
+    setEstaciones((actuales) => actuales.map((item) =>
+      item.id === estacion.id ? { ...item, modalidad_tarjeta: modalidad } : item
+    ))
+  }
+
   const toggleActiva = async (estacion) => {
     const { error } = await supaUpdate('estaciones', `id=eq.${estacion.id}`, { activa: !estacion.activa })
     if (error) {
@@ -166,9 +177,16 @@ export default function Estaciones() {
                     <td className="px-6 py-3.5 text-navy/70">{e.ciudad}</td>
                     <td className="px-6 py-3.5 font-mono text-navy/70">{e.descuento}</td>
                     <td className="px-6 py-3.5">
-                      <Badge tone={e.modalidad_tarjeta === 'digital' ? 'verde' : 'default'}>
-                        {e.modalidad_tarjeta === 'digital' ? 'Digital' : e.modalidad_tarjeta === 'fisica' ? 'Física' : 'Por confirmar'}
-                      </Badge>
+                      <select
+                        aria-label={`Modalidad de tarjeta para ${e.nombre}`}
+                        value={['digital', 'fisica'].includes(e.modalidad_tarjeta) ? e.modalidad_tarjeta : ''}
+                        onChange={(event) => cambiarModalidadTarjeta(e, event.target.value)}
+                        className="min-w-40 border border-navy/10 rounded-lg px-3 py-2 text-sm bg-white text-navy outline-none focus:border-verde"
+                      >
+                        <option value="" disabled>Seleccionar tarjeta</option>
+                        <option value="digital">Tarjeta digital</option>
+                        <option value="fisica">Tarjeta física</option>
+                      </select>
                     </td>
                     <td className="px-6 py-3.5">
                       <button onClick={() => toggleActiva(e)}>
